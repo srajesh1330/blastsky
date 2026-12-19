@@ -67,4 +67,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ad-wrap { min-height: 280px; margin: 24px 0; }
 .ad-label { display: block; text-align: center; font-size: 11px; color: #8ea0c4; margin-bottom: 4px; }
 
-.overlay .brand { color: #f3efe0; max-width: none; }
+.diagram { width: 100%; height: auto; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; }
+.doc figure { margin: 18px 0; }
+.doc figcaption { font-size: 13px; color: #9fb0d0; margin-top: 6px; }

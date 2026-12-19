@@ -39,6 +39,23 @@ export default function Page() {
         choose a professional public display when you can.
       </p>
 
+      <h2>What is original on BlastSky</h2>
+      <p>
+        The simulator is built from scratch for this site. It draws every spark itself, with its own launch, drag,
+        gravity, colour and sound rules, and it does not use a ready-made fireworks library. The guide{" "}
+        <Link href="/guides/how-blastsky-simulates-fireworks">How BlastSky Simulates Fireworks</Link> explains how
+        it works, and <Link href="/guides/building-blastsky-what-we-changed">Building BlastSky</Link> records the
+        problems we found and fixed along the way.
+      </p>
+
+      <h2>How we keep the guides accurate</h2>
+      <p>
+        We write each guide to answer a real question, we avoid claims we cannot support, and we say so when
+        something varies by country or changes over time. When a reader reports a mistake, we check it and correct
+        the page. Rules about fireworks differ between places, so the guides always point you to your local
+        official guidance.
+      </p>
+
       <h2>How the site is funded</h2>
       <p>
         BlastSky is free to use. To cover the costs of running it, we plan to show advertising from Google

@@ -31,6 +31,9 @@ const HOW_TO = (extra: string): PageBlock => ({
   ],
 });
 
+// Set to true once each city page has enough of its own useful text.
+export const CITY_PAGES_PUBLIC = false;
+
 export const CITY_PAGES: CityPage[] = [
   {
     slug: "new-year-fireworks-simulator",

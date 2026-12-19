@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import LegalPage from "../../../components/LegalPage";
 import AdSlot from "../../../components/AdSlot";
 import Breadcrumbs from "../../../components/Breadcrumbs";
+import Diagram from "../../../components/Diagram";
 import { ARTICLES, getArticle } from "../../../lib/articles";
 
 const SITE = "https://blastsky.com";
@@ -59,6 +60,7 @@ export default async function GuideArticle({ params }: { params: Promise<{ slug:
         <section key={i}>
           {b.h ? <h2>{b.h}</h2> : null}
           {b.p?.map((t, j) => <p key={j}>{t}</p>)}
+          {b.diagram ? <Diagram kind={b.diagram} caption={b.caption} /> : null}
           {b.list ? (
             <ul>
               {b.list.map((t, j) => (

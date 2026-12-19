@@ -2,6 +2,8 @@ export interface Block {
   h?: string;
   p?: string[];
   list?: string[];
+  diagram?: "shell" | "timing" | "cooling" | "burst";
+  caption?: string;
 }
 
 export interface Article {
@@ -13,6 +15,173 @@ export interface Article {
 }
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "how-blastsky-simulates-fireworks",
+    title: "How BlastSky Simulates Fireworks: The Physics Explained",
+    description:
+      "How a fireworks simulator works: launch, burst, drag, gravity, colour cooling, shapes and sound, explained with diagrams from the BlastSky engine.",
+    date: "2026-12-09",
+    blocks: [
+      {
+        p: [
+          "BlastSky draws fireworks on a flat screen, but the way it moves each spark is based on real ideas from physics. This guide explains what happens inside the simulator, step by step, and why a few simple rules make a show look convincing. It is written for curious visitors, students, and anyone who wants to build something similar.",
+          "Everything here describes how BlastSky itself works. It is a simulation for fun and learning, not a guide to making real fireworks.",
+        ],
+      },
+      {
+        h: "A shell's journey",
+        p: [
+          "Each shell starts near the bottom of the screen and climbs to a target height. The climb takes longer for higher shots, so every shell rises at a calm, steady pace. A shell starts fastest and slows as it rises, which is how a real one behaves, because gravity and air slow it down.",
+          "A real shell is a dark object, so what you see from the ground is a thin hot streak at the front and a shower of small orange sparks falling away behind it. The simulator draws exactly that, and not a solid glowing line.",
+        ],
+        diagram: "shell",
+        caption: "A simplified cross-section of a real aerial shell and its mortar. The time fuse burns during the climb and sets off the burst charge near the top.",
+      },
+      {
+        h: "The burst: a ball of sparks",
+        p: [
+          "When the shell reaches its target, the simulator creates a few hundred sparks at that point. Each one is given a direction picked at random on a sphere, and the sphere is then flattened onto your screen. Because a flattened sphere has more points near its edge, the burst looks denser at the rim, just like a real peony.",
+          "Each spark also gets a speed that is only slightly different from the others, so the ball looks round but not perfect.",
+        ],
+        diagram: "burst",
+        caption: "Sparks leave the centre fast, slow down because of drag, and curve downward because of gravity.",
+      },
+      {
+        h: "Drag and gravity",
+        p: [
+          "On every frame, about sixty times a second, each spark's speed is multiplied by a number slightly below one, often around 0.975. That is a simple model of air drag. Fast sparks lose speed quickly and slow ones lose very little, so a spark shoots outward and then seems to glide to almost a stop.",
+          "Gravity then adds a small downward push each frame. Willows and kamuro use stronger gravity and longer lifetimes, so their sparks droop into long golden strands. Some shells also shed tiny dust sparks along the path of each spark, which draws the long trails you see on chrysanthemums and willows.",
+        ],
+      },
+      {
+        h: "Colour changes as a spark cools",
+        p: [
+          "A spark's colour depends on how old it is. In the first tenth of its life it is nearly white and very bright, like a freshly lit star. It then takes its main colour, and in the last part of its life it shifts toward a second colour or an orange ember and fades out. A colour-change shell does this on purpose by switching to a new colour halfway through.",
+        ],
+        diagram: "cooling",
+        caption: "A simplified view of one spark's colour over its lifetime.",
+      },
+      {
+        h: "Making shapes",
+        list: [
+          "Rings are points spaced evenly on a circle, squashed vertically and tilted.",
+          "Spirals use two arms that curve outward from the centre.",
+          "Dahlias use a petal formula, where the distance from the centre rises and falls six times as you go around.",
+          "Peonies, willows and most others use the random sphere described above.",
+        ],
+      },
+      {
+        h: "Why shapes need identical sparks",
+        p: [
+          "When we first built the shaped bursts, every spark got a little random variation in speed, drag and lifetime. The outlines smeared into blobs. To keep a ring or a spiral clean, every spark in those bursts now gets exactly the same speed, drag and life, and gravity is weakened so the shape holds for longer. This is also true of real shaped shells, where the stars must behave in the same way.",
+        ],
+      },
+      {
+        h: "Light first, then sound",
+        p: [
+          "Light arrives almost instantly, but sound travels at roughly 340 metres per second, which is about three seconds for every kilometre. A real burst a kilometre away booms about three seconds after you see it.",
+          "BlastSky does not wait that long. It delays the boom by a fraction of a second, between about 0.06 and 0.28 seconds, and it uses a longer delay for higher bursts. It is not real distance, but it is enough to feel right without making you wait.",
+        ],
+        diagram: "timing",
+        caption: "Why you see the flash before you hear the boom.",
+      },
+      {
+        h: "Smoke, flashes and wind",
+        p: [
+          "After each burst a few soft grey puffs appear. They grow slowly, drift sideways on a gentle wind that changes over time, and fade within a few seconds. At the moment of a burst, a brief white flash lights the sky, and a few very fast white sparks mark the instant the shell opens. The smoke is drawn at a lower resolution, because it is soft and does not need to be sharp.",
+        ],
+      },
+      {
+        h: "Keeping it smooth",
+        p: [
+          "A busy moment can have several thousand sparks on screen. Drawing each one with its own style was slow, so BlastSky groups sparks by colour and draws each group together. In our own headless test of a busy scene, the number of drawing calls per frame fell from about 920 to about 20. That test measures drawing calls, not the frame rate on a real phone, so results on your device may differ.",
+          "If a device slows down, the simulator reduces the decorative sparks and slightly shrinks the bursts, and it reserves room so that a shell always opens.",
+        ],
+      },
+      {
+        h: "What the simulation leaves out",
+        list: [
+          "It is two-dimensional. There is no moving camera, and distance is only suggested.",
+          "It does not model chemistry, so colours are chosen, not calculated.",
+          "Wind affects the smoke but not the flight of the shells.",
+          "Sizes and timing are tuned to look good, not measured from real displays.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "building-blastsky-what-we-changed",
+    title: "Building BlastSky: What We Changed and Why",
+    description:
+      "Notes from building a browser fireworks simulator: the launch trails, empty bursts, distorted shapes, smoke and speed problems we found, and how we fixed them.",
+    date: "2026-12-09",
+    blocks: [
+      {
+        p: [
+          "BlastSky is a small independent project. It began as a simple page where rockets burst on a dark canvas, and it became more detailed through repeated testing and feedback. This is a log of the problems we found along the way and how we fixed them. We hope it is useful to anyone building something similar, and it explains why the show looks the way it does.",
+        ],
+      },
+      {
+        h: "Rockets looked like pen strokes",
+        p: [
+          "The first rockets climbed as a thick, smooth, solid line. It looked more like a laser than a firework. A real shell is mostly invisible, and what you see is a thin hot streak and a shower of small sparks. We replaced the thick line with a hairline streak and a tail of falling orange sparks.",
+        ],
+      },
+      {
+        h: "Shells launched too fast",
+        p: [
+          "On a full-screen display, the early shells reached a top speed of about 1,800 pixels per second, which looked like a blur. We made the climb time depend on the height and slowed the whole launch, so the same shell now tops out at about 730 pixels per second at the default setting. There is also a Launch menu for visitors who want it slower or faster.",
+        ],
+      },
+      {
+        h: "Some shells did not blast",
+        p: [
+          "At busy moments, some shells opened with almost no sparks. The cause was a limit on the number of sparks, which the rocket tails could use up before a burst needed the room. When we lowered the limit in a stress test, four of thirteen shells opened empty. Bursts can now always use reserved space, and the same test gave no empty shells.",
+        ],
+      },
+      {
+        h: "Shapes lost their outline",
+        p: [
+          "Rings, spirals and similar shapes were smeared, because every spark had a small random speed and lifetime. The fix was to give every spark in those shapes identical values. The spiral was also drawn as rings by mistake, so we rebuilt it as two curved arms.",
+        ],
+      },
+      {
+        h: "The smoke became a yellow blob",
+        p: [
+          "Our first smoke grew for ten seconds or more and was lit by every burst, until it turned into a large yellow cloud. We made the puffs smaller, shorter-lived and unlit, so the smoke is now a faint haze that clears within a few seconds.",
+        ],
+      },
+      {
+        h: "Lag and slow-motion bursts",
+        p: [
+          "Drawing every spark on its own was slow, and when frames got slow the whole show slowed down as well. We grouped sparks by colour and drew them together, and allowed longer time steps so a slow frame no longer slows a burst. In a headless test of a busy scene, the drawing calls per frame fell from about 920 to about 20, and the script time per frame from about 1.4 to about 0.5 milliseconds. These are test numbers, not real frame rates.",
+        ],
+      },
+      {
+        h: "Making it easier to use",
+        list: [
+          "Pressing Space or Enter launches a shell, so the simulator works without a mouse or touch screen.",
+          "If your device asks for reduced motion, the automatic show stays off until you start one.",
+          "A warning about bright flashes and loud booms appears before the show starts.",
+          "A City menu adds famous skylines behind the fireworks.",
+        ],
+      },
+      {
+        h: "What we still want to improve",
+        list: [
+          "More testing on a wide range of phones and tablets.",
+          "More shell types, and better ways to build your own show.",
+          "More depth in the sky, so distance feels more natural.",
+          "More guides that are accurate, useful and written with care.",
+        ],
+      },
+      {
+        p: [
+          "If you notice a bug, an error in a guide, or an idea you would like to see, please tell us through the contact page. Feedback like this is how most of the changes above started.",
+        ],
+      },
+    ],
+  },
   {
     slug: "how-fireworks-work",
     title: "How Fireworks Work: Inside an Aerial Shell",
@@ -70,12 +239,6 @@ export const ARTICLES: Article[] = [
         h: "Why smoke hangs in the sky",
         p: [
           "The powder that lifts and bursts a shell makes a lot of smoke. On a still night it can hang over the show and block the view, and on a windy night it drifts away quickly. Smoke is also why later bursts sometimes look softly lit from behind: the flash of each new burst lights the cloud left by the one before it.",
-        ],
-      },
-      {
-        h: "Watch it on BlastSky",
-        p: [
-          "BlastSky is a simulation, so there is no real powder involved. It mimics what the stars do after the burst: they fly out fast, slow down in the air, cool from bright white to colour to a dim ember, and fall. Try tapping the sky to launch different shells and watch how each pattern forms.",
         ],
       },
     ],
@@ -154,6 +317,30 @@ export const ARTICLES: Article[] = [
           "The most common mix-up is between a peony and a chrysanthemum. Look for tails: if the stars leave streaks behind them, it is a chrysanthemum. Willow and brocade are also easy to confuse. A willow droops in long, soft strands, while a brocade tends to look more sparkly and arched. Even experts sometimes disagree, so do not worry about being perfect.",
         ],
       },
+      {
+        h: "Aerial shells, cakes and ground effects",
+        p: [
+          "Not every firework is a shell fired high into the sky. An aerial shell is launched from a tube called a mortar and bursts at height. A cake, also called a barrage, holds many small tubes that fire one after another from a single fuse. Ground effects such as fountains, wheels and sparklers stay at ground level and throw sparks or spin. A large display usually mixes all three.",
+        ],
+      },
+      {
+        h: "How shapes are made",
+        p: [
+          "A round burst comes from stars packed evenly around a central charge. A shaped shell arranges its stars in a pattern, for example in a ring, so they fly out in that outline. Clean shapes are hard to make, because every star has to leave at the same speed and burn the same way, and the shell can turn a little in flight. That is why a perfect ring or heart in the sky is a sign of skilled work.",
+        ],
+      },
+      {
+        h: "Layers and sequences",
+        p: [
+          "Some shells have several chambers that burst one after another, so a single shell can make two or three different effects. Designers also think about rhythm: slow, large shells, a run of quick small ones, and then a finale where many shells fire together. Knowing the effect names helps you notice this pattern the next time you watch a show.",
+        ],
+      },
+      {
+        h: "What looks best from far away",
+        p: [
+          "Large, bright effects such as peonies, willows and kamuro are easy to see from a distance. Fine details such as glitter, crackle and small strobes are best enjoyed closer. If you watch from far away, expect the long gold effects to give you the most impressive view.",
+        ],
+      },
     ],
   },
   {
@@ -210,15 +397,27 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
-        h: "Colours on BlastSky",
-        p: [
-          "On BlastSky, the Theme menu lets you pick a palette to match an occasion: gold for Diwali, white and gold for New Year, red, white and blue, Christmas colours or a full rainbow. The colours are drawn on the screen, so you can enjoy the look without any of the chemistry.",
-        ],
-      },
-      {
         h: "A note about safety",
         p: [
           "Making fireworks is dangerous and is tightly regulated. This page is only a general explanation of why fireworks look the way they do. Only trained, licensed professionals should make or handle them.",
+        ],
+      },
+      {
+        h: "The idea comes from flame tests",
+        p: [
+          "If you have done a flame test in a chemistry lesson, you have seen the basic idea. When certain metal compounds are heated in a flame, they give off light in a colour that is typical for that metal. Heat gives the atoms extra energy, and they release it as light of particular wavelengths. Firework makers use the same effect on a much larger scale, with the metal compounds packed into the stars.",
+        ],
+      },
+      {
+        h: "Heat and chemistry have to match",
+        p: [
+          "A star is more than a coloured powder. It also needs fuel to burn and an ingredient that helps the colour appear strongly. Makers often include a chlorine-containing material, which helps form the molecules that glow in the right colour. Each colour works best within a certain range of temperatures, so a good star is a balance. This is part of the reason pure, deep colours are harder to make than bright, simple ones.",
+        ],
+      },
+      {
+        h: "How your eyes see the colours",
+        p: [
+          "Our eyes are not equally sensitive to every colour in low light, and a bright background makes pale colours harder to see. A deep blue can look faint next to a bright white burst, while gold and white stand out easily. If one colour looks weaker than the others, that is partly how eyes and the night sky work, and not necessarily a fault in the firework.",
         ],
       },
     ],
@@ -293,9 +492,33 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
-        h: "Not ready to risk it?",
+        h: "Weather and wind",
+        list: [
+          "Do not use fireworks in strong wind, because burning pieces can travel a long way.",
+          "Avoid dry grass, woods and dry weather when fire risk is high, and follow any fire bans.",
+          "Rain can make lighting unreliable and can leave you with more duds.",
+          "Check which way the wind blows before you choose where people stand.",
+        ],
+      },
+      {
+        h: "Buy only legal, labelled products",
         p: [
-          "If you want the fun without the danger, BlastSky is a free simulation that you can enjoy on any screen, with no fire, noise complaints or cleanup.",
+          "Buy from licensed sellers, and choose products with clear labels that show the safety distance and the instructions. Avoid unlabelled or homemade items, and never take fireworks apart or combine them. Products that are cheap and unmarked are the ones most likely to behave in an unexpected way.",
+        ],
+      },
+      {
+        h: "After the show",
+        list: [
+          "Wait a good while before you go near any firework that did not fire.",
+          "Soak spent fireworks and duds in a bucket of water, and follow the disposal advice on the label or from your local authority.",
+          "Check the area for debris, and keep children and pets away until it is cleared.",
+          "Put the used items in a metal container, not an indoor bin, until they are fully cold.",
+        ],
+      },
+      {
+        h: "Alcohol and fireworks do not mix",
+        p: [
+          "The person who lights fireworks needs a clear head. Anyone who has been drinking should stay well back, and a sober adult should take charge.",
         ],
       },
     ],
@@ -356,12 +579,6 @@ export const ARTICLES: Article[] = [
           "Keep noise down late at night, and be aware that some neighbours, animals and people find loud bangs upsetting.",
           "Respect local rules, because some places limit fireworks to protect air quality, wildlife or fire safety.",
           "Leave plenty of time to travel home, since roads near large shows get crowded.",
-        ],
-      },
-      {
-        h: "Celebrate from home",
-        p: [
-          "Can't get to a show? Open BlastSky, choose a theme such as Diwali gold, New Year or Christmas, and start the countdown or the grand show. You can even type a message and send a greeting link, so a friend sees your wish written in the sky.",
         ],
       },
     ],
@@ -539,12 +756,6 @@ export const ARTICLES: Article[] = [
           "Bring ear protection for children, and check the weather forecast.",
         ],
       },
-      {
-        h: "Celebrate from home",
-        p: [
-          "You do not have to travel to enjoy the moment. On BlastSky, pick the New Year theme and press Countdown. It counts from ten down to one, writes a New Year message in the sky and finishes with a big finale. Connect a laptop to a television, turn the volume up, and everyone can count down together. Our guide to hosting a virtual fireworks display has more setup ideas.",
-        ],
-      },
     ],
   },
   {
@@ -612,12 +823,6 @@ export const ARTICLES: Article[] = [
           "Spending the whole show looking at the screen, so you miss the display.",
         ],
       },
-      {
-        h: "Practise first",
-        p: [
-          "Timing matters most. Use the Save photo button on BlastSky to capture your own sky, and watch how long a burst takes to open, trail and fade. That rhythm is the same one you will see at a real show.",
-        ],
-      },
     ],
   },
   {
@@ -678,6 +883,18 @@ export const ARTICLES: Article[] = [
           "After more than a thousand years, the appeal is the same: a bright moment shared with other people under the night sky. Whether you watch a huge public show or a small virtual one with your family, you are taking part in one of the oldest celebrations we have.",
         ],
       },
+      {
+        h: "From weapons to wonder",
+        p: [
+          "The early history of gunpowder is tied to both entertainment and war. The same mixtures that produced bangs and sparks were also used in weapons. Over time, craftspeople separated the two uses, and specialised makers focused on creating light, colour and sound for celebrations.",
+        ],
+      },
+      {
+        h: "Japan's tradition of hanabi",
+        p: [
+          "Japan developed a rich tradition of fireworks, called hanabi, which is well known for large, perfectly round bursts and for summer festivals held beside rivers. Many visitors to Japan time their trip to see one. The care that makers put into round, symmetrical shells influenced fireworks around the world.",
+        ],
+      },
     ],
   },
   {
@@ -732,12 +949,6 @@ export const ARTICLES: Article[] = [
           "Laws about consumer fireworks differ by state and by city, and some places ban them completely. Check your local rules before you buy anything, and follow the instructions on the label. The safest choice is a professional show. Our guide to fireworks safety has more tips, including how to handle duds and keep children and pets safe.",
         ],
       },
-      {
-        h: "A virtual 4th of July at home",
-        p: [
-          "If fireworks are banned where you live, the weather is bad, or you want a quiet option for children and pets, you can run a virtual show. On BlastSky, choose the red, white and blue theme, connect a laptop to a television, and let the show run. You can also write a message such as Happy 4th in the sky and send a greeting link to friends and family far away.",
-        ],
-      },
     ],
   },
   {
@@ -784,12 +995,6 @@ export const ARTICLES: Article[] = [
           "Keep a safe distance from the bonfire, and never use petrol or other fuel to light it.",
         ],
       },
-      {
-        h: "A quieter, virtual Bonfire Night",
-        p: [
-          "If the weather is wet, or you prefer a quieter evening, you can watch a virtual display. On BlastSky, choose a theme, turn the volume down a little, and use the Grand show for a planned sequence. It is a gentle alternative for young children, and for dogs and cats who do not like loud noise.",
-        ],
-      },
     ],
   },
   {
@@ -830,12 +1035,6 @@ export const ARTICLES: Article[] = [
         h: "Fireworks safety in Canada",
         p: [
           "Fireworks rules in Canada depend on the province and the municipality, and many towns restrict or ban consumer fireworks, especially in dry weather. Check your local rules first, follow the label, and prefer a professional public display. For a few extra tips, read our fireworks safety guide.",
-        ],
-      },
-      {
-        h: "A virtual Canada Day show",
-        p: [
-          "If you cannot get to a show, or the weather does not cooperate, host a virtual one. On BlastSky, pick the red, white and blue theme, start the Grand show, and write a message such as Happy Canada Day in the sky. A shared greeting link lets friends and relatives anywhere in the world see it too.",
         ],
       },
     ],
@@ -881,12 +1080,6 @@ export const ARTICLES: Article[] = [
           "Plan how you will get home, since transport is very busy afterwards.",
         ],
       },
-      {
-        h: "Watch from home",
-        p: [
-          "You do not have to be in Sydney. On BlastSky, choose the New Year theme, press Countdown, and share the moment with friends and family. It counts from ten, writes a New Year message in the sky and finishes with a big finale.",
-        ],
-      },
     ],
   },
   {
@@ -926,12 +1119,6 @@ export const ARTICLES: Article[] = [
           "If you use fireworks, follow the instructions, keep water nearby and keep everyone well back.",
           "Look after pets. Loud noises distress many animals, so keep them indoors.",
           "During dry weather, check the fire danger warnings before using fireworks.",
-        ],
-      },
-      {
-        h: "A virtual show",
-        p: [
-          "If you want to join in from anywhere, you can run a virtual show on BlastSky. Choose a theme, press Countdown at midnight, or use the Grand show for a planned sequence. You can also write a message in the sky, such as Kia ora or Happy New Year, and share the link with friends.",
         ],
       },
     ],

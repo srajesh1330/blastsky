@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PresetPage from "../../components/PresetPage";
 import { ARTICLES } from "../../lib/articles";
-import { CITY_PAGES, getCityPage } from "../../lib/cityPages";
+import { CITY_PAGES, CITY_PAGES_PUBLIC, getCityPage } from "../../lib/cityPages";
 
 // Only the pages listed in CITY_PAGES exist. Anything else is a normal 404.
 export const dynamicParams = false;
@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ place: st
     title: page.title,
     description: page.description,
     alternates: { canonical: `/${page.slug}` },
+    robots: CITY_PAGES_PUBLIC ? undefined : { index: false, follow: true },
     openGraph: { type: "website", title: page.title, description: page.description },
   };
 }

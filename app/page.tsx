@@ -3,7 +3,7 @@ import Link from "next/link";
 import FireworksShow from "../components/FireworksShow";
 import AdSlot from "../components/AdSlot";
 import { ARTICLES } from "../lib/articles";
-import { CITY_PAGES } from "../lib/cityPages";
+import { CITY_PAGES, CITY_PAGES_PUBLIC } from "../lib/cityPages";
 import { CookieSettings } from "../components/Consent";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -23,6 +23,12 @@ export default function Home() {
           sparking tail, then bursts into hundreds of sparks that fly outward, slow down in the air, cool from
           white-hot to colour to a dim ember, and fall under gravity. Want to run a show for friends? Read our
           guide to <Link href="/guides/host-a-virtual-fireworks-display">hosting a virtual fireworks display</Link>.
+        </p>
+        <p>
+          Curious how it works? Read{" "}
+          <Link href="/guides/how-blastsky-simulates-fireworks">how BlastSky simulates fireworks</Link>, with
+          diagrams, or the notes on{" "}
+          <Link href="/guides/building-blastsky-what-we-changed">how the simulator was built and improved</Link>.
         </p>
 
         <h2>What you can do</h2>
@@ -80,6 +86,8 @@ export default function Home() {
           more ideas.
         </p>
 
+        {CITY_PAGES_PUBLIC ? (
+          <>
         <h2>Fireworks simulator by city</h2>
         <p>Choose a famous skyline to watch a virtual show over, or open the Controls and pick a city.</p>
         <ul>
@@ -89,6 +97,8 @@ export default function Home() {
             </li>
           ))}
         </ul>
+          </>
+        ) : null}
 
         <h2>Fireworks guides</h2>
         <ul>
